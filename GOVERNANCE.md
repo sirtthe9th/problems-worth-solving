@@ -16,6 +16,7 @@
 
 | Status | Where it lives | Meaning |
 |---|---|---|
+| `idea: raw` | Issue | A quick idea on the backlog. When it's written up into the Problem form's sections, the label is swapped for `status: proposed` on the same issue |
 | `status: proposed` | Issue | Submitted, waiting for triage |
 | `needs-info` | Issue | The maintainer asked a question. Closed after 30 days with no reply |
 | `status: accepted` | Issue + `problems/NNNN-slug.md` | Triaged and written up as a requirements doc |

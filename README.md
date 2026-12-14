@@ -42,6 +42,7 @@ flowchart LR
 | I want to… | Do this |
 |---|---|
 | **Submit a problem** | [Open a Problem issue](https://github.com/sirtthe9th/problems-worth-solving/issues/new?template=1-problem.yml) |
+| **Jot down a quick idea** | [Open a Quick idea](https://github.com/sirtthe9th/problems-worth-solving/issues/new?template=3-quick-idea.yml), a sentence or two. It goes on the [idea backlog](https://github.com/sirtthe9th/problems-worth-solving/issues?q=is%3Aopen+label%3A%22idea%3A+raw%22) |
 | **Talk through an idea that isn't ready yet** | [Start a discussion](https://github.com/sirtthe9th/problems-worth-solving/discussions) |
 | **Browse problems** | [`problems/`](problems/) |
 | **See what's being built** | [`solutions/`](solutions/) |

@@ -1,0 +1,24 @@
+name: Quick idea
+description: Jot down a problem in a sentence or two. It goes on the backlog and gets written up properly later.
+title: "[Idea]: "
+labels: ["idea: raw"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A one-minute note is enough. This goes on the [idea backlog](https://github.com/sirtthe9th/problems-worth-solving/issues?q=is%3Aopen+label%3A%22idea%3A+raw%22) and gets fleshed out into a full problem write-up later, by you or a maintainer, following the [requirements template](https://github.com/sirtthe9th/problems-worth-solving/blob/main/templates/problem-requirements.md).
+        Describe groups of people, never a named private person.
+  - type: textarea
+    id: idea
+    attributes:
+      label: What's the problem, in a sentence or two?
+      placeholder: Parents at the local school don't know which after-school programs still have room.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else? (optional)
+      description: Who it affects, where you saw it, a link. Skip it if you're in a hurry.
+    validations:
+      required: false

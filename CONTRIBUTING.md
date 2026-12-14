@@ -22,6 +22,12 @@ Before you start, read the [Code of Conduct](CODE_OF_CONDUCT.md) and [SAFETY.md]
 4. **When it's accepted**, a maintainer turns it into a requirements doc in `problems/` and links it
    from the issue. You'll be credited in the doc.
 
+Short on time? Open a [Quick idea](https://github.com/sirtthe9th/problems-worth-solving/issues/new?template=3-quick-idea.yml)
+instead: a sentence or two is enough. It's labelled `idea: raw` and sits on the
+[idea backlog](https://github.com/sirtthe9th/problems-worth-solving/issues?q=is%3Aopen+label%3A%22idea%3A+raw%22)
+until someone writes it up. To write one up, edit the same issue into the Problem form's sections and
+a maintainer swaps the label to `status: proposed`.
+
 Not sure it's a real problem yet? [Start a discussion](https://github.com/sirtthe9th/problems-worth-solving/discussions)
 in the **Ideas** category instead.
 
