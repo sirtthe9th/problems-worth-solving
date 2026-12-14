@@ -10,7 +10,7 @@
 import { readFileSync, writeFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { parse } from "yaml";
+import { splitFrontmatter } from "./lib/frontmatter.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const CHECK = process.argv.includes("--check");
@@ -26,18 +26,12 @@ const errors = [];
 const fail = (file, msg) => errors.push(`${file}: ${msg}`);
 
 function readFrontmatter(rel) {
-  const text = readFileSync(join(ROOT, rel), "utf8");
-  const m = text.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n/);
-  if (!m) {
-    fail(rel, "missing YAML frontmatter (the block between --- lines at the top)");
+  const { fm, error } = splitFrontmatter(readFileSync(join(ROOT, rel), "utf8"));
+  if (error) {
+    fail(rel, error);
     return null;
   }
-  try {
-    return parse(m[1]) ?? {};
-  } catch (e) {
-    fail(rel, `frontmatter is not valid YAML: ${e.message.split("\n")[0]}`);
-    return null;
-  }
+  return fm;
 }
 
 function requireString(rel, fm, key) {

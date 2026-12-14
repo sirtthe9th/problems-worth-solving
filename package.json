@@ -1,13 +1,14 @@
 {
   "name": "problems-worth-solving",
   "private": true,
-  "description": "Tooling for the problems-worth-solving hub: index generation and validation.",
+  "description": "Tooling for the problems-worth-solving hub: index generation, validation and the landing page.",
   "license": "MIT",
   "type": "module",
   "scripts": {
     "index": "node scripts/build-index.mjs",
     "check": "node scripts/build-index.mjs --check",
-    "lint": "npx --yes markdownlint-cli2@0.24.0 \"**/*.md\""
+    "lint": "npx --yes markdownlint-cli2@0.24.0 \"**/*.md\"",
+    "site": "node scripts/build-site.mjs"
   },
   "engines": {
     "node": ">=20"
