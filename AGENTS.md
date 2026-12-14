@@ -32,5 +32,10 @@ you help them submit.
    "Place problem NNNN on the map" pull request, which the bot opens. In `map/topics.yml` the top level
    is fixed (the 17 UN Sustainable Development Goals, then `unsorted`), and topic ids are permanent:
    change a label, never an id. Run `npm run index` after editing it.
-8. **Run `npm run check` before proposing a pull request**, and leave it failing rather than weakening a
+8. **Target ids are permanent.** In a problem doc's Targets and indicators table, never renumber or
+   reuse an id (`0001.1`, `0001.a`); add new ones at the end. Numbered targets are outcomes for people,
+   lettered targets are what has to exist for them.
+9. **Progress is append-only.** Add dated, sourced entries at the bottom of a problem's Progress section.
+   Never edit or delete an earlier entry, and never record progress you can't source.
+10. **Run `npm run check` before proposing a pull request**, and leave it failing rather than weakening a
    check to make it pass.

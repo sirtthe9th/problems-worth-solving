@@ -16,6 +16,10 @@ purpose: "Requirements for giving residents a clear, non-partisan path from a ca
 
 Most people know how to vote, but not how an idea becomes a law or a budget line, or how to take part productively in between elections. So organized interests with money and lobbyists shape most decisions.
 
+## The headline number
+
+[to confirm: a sourced figure for how few adults can name the steps of how a law is made, or how few residents ever comment on a local budget, with the year.]
+
 ## Who is affected
 
 - Everyday residents who care about a cause (a road, a school program, a service that's underfunded) and want to do more than vote.
@@ -42,6 +46,13 @@ Most people know how to vote, but not how an idea becomes a law or a budget line
 - Lobbying spending compared with citizen participation: [to confirm: OpenSecrets data for federal lobbying].
 - Turnout at local public hearings and budget comment periods: [to confirm].
 
+**Baseline.**
+
+| Measure | Figure | Source | Year |
+|---|---|---|---|
+| Adults who can describe how a bill becomes law | [to confirm] | [to confirm: e.g. the Annenberg survey] | [to confirm] |
+| Public comments received on one local budget | [to confirm] | [to confirm: one pilot city's budget records] | [to confirm] |
+
 ## What exists today
 
 - **Bill trackers:** Congress.gov, GovTrack, and state legislature websites. They show what's moving but not how to influence it [to confirm].
@@ -59,6 +70,13 @@ Most people know how to vote, but not how an idea becomes a law or a budget line
 - **Trust:** a process that looks closed makes people feel powerless and disengage.
 - **How often:** constantly. Every budget cycle and every legislative session.
 
+## Who might be left out
+
+- People who can't attend daytime hearings because of work, childcare or transport.
+- People who don't read English well, when agendas and notices are in English only.
+- People who distrust government, or have reason to avoid it, who won't take part under their own name.
+- People in small towns and rural counties, whose local process is the least documented online.
+
 ## Constraints
 
 - **Strictly non-partisan.** It must work the same for any cause on any side. Examples should be balanced or neutral.
@@ -67,11 +85,15 @@ Most people know how to vote, but not how an idea becomes a law or a budget line
 - **Accessibility:** plain language, works on a phone, and is usable by people who can't attend daytime hearings.
 - **Free.**
 
-## What success looks like
+## Targets and indicators
 
-- A person with a cause can, in about an hour, identify which body decides it, where it is in the decision cycle, the two or three most effective ways to take part right now, and the deadlines.
-- They have a structured ask (the problem, the evidence, the specific request, the cost, who it helps) built from a worked example.
-- Measurable: people using it report a concrete action taken (testimony given, comment filed, meeting held), not only that they learned something.
+| Target | What it means | Indicator |
+|---|---|---|
+| 0002.1 | A person with a cause can, in about an hour, identify which body decides it, where it is in the decision cycle, the two or three most effective ways to take part right now, and the deadlines. | Share of test users who name the right body and the next deadline, from a solution's usability tests |
+| 0002.2 | They have a structured ask (the problem, the evidence, the specific request, the cost, who it helps) built from a worked example. | Number of finished asks, from the solution's own counts |
+| 0002.3 | People using it take a concrete action (testimony given, comment filed, meeting held), not only learn something. | Actions people report taking, from a follow-up question |
+| 0002.a | A plain-language, sourced explainer of the process for at least one level of government. | The explainer exists, with official sources and dates |
+| 0002.b | A shared format that volunteers can use to write a guide for their own city or state. | The format exists and one local guide uses it |
 
 ## Requirements
 
@@ -105,3 +127,8 @@ Most people know how to vote, but not how an idea becomes a law or a budget line
 - [ ] Which existing guides are non-partisan and could be pointed to instead of rebuilt
 - [ ] Where lobbying registration thresholds sit, so the guide stays clear of them
 - [ ] Is the first version better scoped to one level (local only) and one state as a pilot?
+- [ ] A sourced headline number and baseline figures
+
+## Progress
+
+- 2026-12: Accepted ([issue #4](https://github.com/sirtthe9th/problems-worth-solving/issues/4)). Baseline not yet sourced.

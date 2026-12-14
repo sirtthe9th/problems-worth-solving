@@ -11,6 +11,10 @@ Thank you for helping. There are four ways to contribute, and only the last one 
 
 Before you start, read the [Code of Conduct](CODE_OF_CONDUCT.md) and [SAFETY.md](SAFETY.md).
 
+Not a developer? Most of the help a problem needs takes minutes and no code. See
+[Ways to help](docs/ways-to-help.md) for a first step that fits your time, and
+[Who can take part](docs/access.md) if something is in your way.
+
 ## 1. Submit a problem
 
 1. **Search first.** Check [open issues](https://github.com/sirtthe9th/problems-worth-solving/issues)
@@ -38,6 +42,8 @@ in the **Ideas** category instead.
 ## 2. Improve a problem
 
 - **Add evidence, prior art, or a requirement** by commenting on the problem's issue.
+- **Fill a blank:** a source for a `[to confirm]`, a figure for the **Baseline** table, or a group for
+  **Who might be left out**.
 - **Or edit the doc directly:** open the file in `problems/`, click the pencil icon, and GitHub will walk
   you through a pull request. Bump `last_reviewed` to today's date.
 
@@ -149,4 +155,6 @@ npm run site    # build the landing page into _site/ (open _site/index.html to p
 ## Using an AI assistant
 
 You're welcome to. The rules for AI-assisted contributions are in [AGENTS.md](AGENTS.md), and you are
-responsible for everything you submit.
+responsible for everything you submit. **Check every fact and every source an AI tool gives you before
+you submit it**: these tools invent convincing-looking sources. Anything you can't check, mark
+`[to confirm]`.
