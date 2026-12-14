@@ -16,6 +16,10 @@ purpose: "Requirements for letting people see what their healthcare will cost th
 
 People choosing a health plan, a provider or a job can't find out in advance what their care will actually cost them, so they can't budget for it or weigh it in big decisions.
 
+## The headline number
+
+[to confirm: a sourced figure for how many people get a medical bill they didn't expect, or carry medical debt, with the year.]
+
 ## Who is affected
 
 - Anyone in the US who pays for healthcare: people on employer plans, marketplace plans, or no insurance at all.
@@ -46,6 +50,13 @@ People choosing a health plan, a provider or a job can't find out in advance wha
   - the No Surprises Act's Good Faith Estimates for uninsured and self-pay patients [to confirm: link]
 - Healthcare costs as a share of household financial strain, and medical debt: [to confirm: a survey source, e.g. KFF].
 
+**Baseline.**
+
+| Measure | Figure | Source | Year |
+|---|---|---|---|
+| People who received an unexpected medical bill | [to confirm] | [to confirm] | [to confirm] |
+| Time to build a full-year cost estimate for one household, by hand | Many hours across many sources | First-hand, above | 2026 |
+
 ## What exists today
 
 - **Hospital price files and insurer cost estimators,** required by the rules above. They fall short because of the format and coverage [to confirm], and they price one service, not a year.
@@ -61,6 +72,13 @@ People choosing a health plan, a provider or a job can't find out in advance wha
 - **Stress:** the uncertainty itself is a cost, and it comes on top of being unwell.
 - **How often:** every open enrollment, every job change, and every planned procedure.
 
+## Who might be left out
+
+- People with no insurance vocabulary, or who read English less well, who are the least able to use plan documents today.
+- People without a computer, who would be doing this on a phone.
+- People already managing an illness, who have the least time and energy for a long comparison.
+- People who are uninsured, for whom "what my plan pays" doesn't apply, and who need the self-pay price.
+
 ## Constraints
 
 - **Health data is sensitive.** A solution must work without collecting a person's medical history, or must store it only on their own device.
@@ -69,11 +87,15 @@ People choosing a health plan, a provider or a job can't find out in advance wha
 - **Plain language** for people with no insurance vocabulary. Usable on a phone.
 - **Free to the person using it.**
 
-## What success looks like
+## Targets and indicators
 
-- A person can list their expected care for a year (known visits, prescriptions, possible events) and see, for each plan they're considering, an estimated yearly and monthly cost they'd pay, with every line item shown.
-- They can do that in under an hour, without an insurance background.
-- They can carry the monthly figure into a budget, or into a "can I afford this job change?" comparison.
+| Target | What it means | Indicator |
+|---|---|---|
+| 0001.1 | A person can list their expected care for a year (known visits, prescriptions, possible events) and see, for each plan they're considering, an estimated yearly and monthly cost they'd pay, with every line item shown. | Share of test users who reach a per-plan yearly estimate, from a solution's usability tests |
+| 0001.2 | They can do that in under an hour, without an insurance background. | Median minutes to a finished estimate, from the same tests |
+| 0001.3 | They can carry the monthly figure into a budget, or into a "can I afford this job change?" comparison. | Share of users who export or copy the monthly figure, from the solution's own counts |
+| 0001.a | A source of prices and plan rules that a solution can use, with its date. | A documented data source in the solution's `SOLUTION.md` |
+| 0001.b | A plain-words glossary of the insurance terms the estimate uses. | The glossary exists and is linked from the estimate |
 
 ## Requirements
 
@@ -106,3 +128,8 @@ People choosing a health plan, a provider or a job can't find out in advance wha
 - [ ] A source for how many people stay in a job for its health coverage
 - [ ] A source for medical debt and healthcare costs as a share of household strain
 - [ ] Which existing tools come closest, and exactly where they stop
+- [ ] A sourced headline number and a baseline figure for unexpected medical bills
+
+## Progress
+
+- 2026-12: Accepted ([issue #3](https://github.com/sirtthe9th/problems-worth-solving/issues/3)). Baseline not yet sourced.

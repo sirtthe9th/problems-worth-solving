@@ -46,6 +46,7 @@ flowchart LR
 | **Submit a problem** | [Open a Problem issue](https://github.com/sirtthe9th/problems-worth-solving/issues/new?template=1-problem.yml) |
 | **Jot down a quick idea** | [Open a Quick idea](https://github.com/sirtthe9th/problems-worth-solving/issues/new?template=3-quick-idea.yml), a sentence or two. It goes on the [idea backlog](https://github.com/sirtthe9th/problems-worth-solving/issues?q=is%3Aopen+label%3A%22idea%3A+raw%22) |
 | **Talk through an idea that isn't ready yet** | [Start a discussion](https://github.com/sirtthe9th/problems-worth-solving/discussions) |
+| **Help without code** | Confirm a problem from experience, find a source, or connect a group: [Ways to help](docs/ways-to-help.md) |
 | **Browse problems** | [`problems/`](problems/), or [by area on the map](map/README.md) |
 | **See what's being built** | [`solutions/`](solutions/) |
 | **Build a solution** | [Claim a problem](https://github.com/sirtthe9th/problems-worth-solving/issues/new?template=2-claim.yml), then follow [CONTRIBUTING.md](CONTRIBUTING.md) |
@@ -57,6 +58,8 @@ flowchart LR
 - **The hub never handles money.** No fundraising links or payment requests, in problems or solutions.
 - **Keep coordination public.** No "message me privately to get involved."
 - **Facts or blanks.** Every claim cites a source or is marked `[to confirm]`.
+
+Something in the way of taking part? See [Who can take part](docs/access.md).
 
 The full rules are in [SAFETY.md](SAFETY.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) and
 [GOVERNANCE.md](GOVERNANCE.md).

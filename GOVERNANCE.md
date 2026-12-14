@@ -72,6 +72,19 @@ changes only through its own pull request, never as part of the pull request tha
 A problem not on the map yet is a warning in `npm run check`, not a failure. To keep a problem off the
 map for good, set its `status` to `archived`. Topic ids are permanent: rename a label, never an id.
 
+## What counts as impact
+
+The hub keeps two kinds of count apart, so a busy repository isn't mistaken for a useful one.
+
+- **Outputs** are what the hub produces: problems submitted, problems accepted, claims, pull requests
+  merged. They show activity.
+- **Outcomes** are what changes for the people affected: a numbered target in a problem doc that moved
+  against its baseline, or a solution in use by the people who have the problem. They show impact.
+
+Outcomes come first wherever the hub reports on itself, including the site. Each accepted problem
+records outcomes in its **Progress** section: dated, sourced, appended and never rewritten. A maintainer
+adds a Progress entry whenever a problem changes status.
+
 ## Claims
 
 - A claim names the problem, the approach and the solution lead.
