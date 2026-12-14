@@ -37,7 +37,7 @@ Most people know how to vote, but not how an idea becomes a law or a budget line
 
 ## How we know
 
-- **First-hand:** as a resident and HOA board member who has wanted to influence local services and didn't know the steps past "contact your representative." [to confirm]
+- **First-hand:** as a resident and HOA board member who has wanted to influence local services and didn't know the steps past "contact your representative."
 - Civics knowledge surveys showing low understanding of how government works: [to confirm: e.g. the Annenberg Civics Knowledge Survey].
 - Lobbying spending compared with citizen participation: [to confirm: OpenSecrets data for federal lobbying].
 - Turnout at local public hearings and budget comment periods: [to confirm].
@@ -105,4 +105,3 @@ Most people know how to vote, but not how an idea becomes a law or a budget line
 - [ ] Which existing guides are non-partisan and could be pointed to instead of rebuilt
 - [ ] Where lobbying registration thresholds sit, so the guide stays clear of them
 - [ ] Is the first version better scoped to one level (local only) and one state as a pilot?
-- [ ] Confirm the first-hand line under How we know
