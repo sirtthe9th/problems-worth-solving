@@ -132,6 +132,7 @@ npm install
 npm run index   # rebuild the tables in problems/README.md and solutions/README.md
 npm run check   # fail if any frontmatter is invalid or an index is out of date
 npm run lint    # markdown style
+npm run site    # build the landing page into _site/ (open _site/index.html to preview)
 ```
 
 ## Using an AI assistant

@@ -10,6 +10,8 @@ you help them submit.
 - `problems/NNNN-slug.md`: one requirements doc per accepted problem. Frontmatter is validated.
 - `solutions/NNNN-slug/SOLUTION.md`: one solution per folder. `NNNN` is the problem id. Code and other
   material for that solution sit in the same folder.
+- `site/`: the landing page. `npm run site` builds it into `_site/` with a card for each problem; the
+  `pages` workflow publishes it on every push to main.
 - `templates/`: copy these. Don't edit them as part of a problem or solution change.
 - `problems/README.md` and `solutions/README.md`: the tables between the `index` markers are generated.
   Run `npm run index`; never edit them by hand.

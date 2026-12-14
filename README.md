@@ -5,6 +5,8 @@
 **A public list of real problems, written up as clear requirements, for anyone who has the time and
 skills to solve one.**
 
+**[Visit the site →](https://sirtthe9th.github.io/problems-worth-solving/)**
+
 Most of us notice problems we'll never get around to fixing. Neighbours who can't get to appointments.
 A form that takes three hours when it should take ten minutes. A service that exists but nobody can
 find. This hub is where those problems get written down properly, so that someone who *can* help (a
