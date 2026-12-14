@@ -46,7 +46,7 @@ flowchart LR
 | **Submit a problem** | [Open a Problem issue](https://github.com/sirtthe9th/problems-worth-solving/issues/new?template=1-problem.yml) |
 | **Jot down a quick idea** | [Open a Quick idea](https://github.com/sirtthe9th/problems-worth-solving/issues/new?template=3-quick-idea.yml), a sentence or two. It goes on the [idea backlog](https://github.com/sirtthe9th/problems-worth-solving/issues?q=is%3Aopen+label%3A%22idea%3A+raw%22) |
 | **Talk through an idea that isn't ready yet** | [Start a discussion](https://github.com/sirtthe9th/problems-worth-solving/discussions) |
-| **Browse problems** | [`problems/`](problems/) |
+| **Browse problems** | [`problems/`](problems/), or [by area on the map](map/README.md) |
 | **See what's being built** | [`solutions/`](solutions/) |
 | **Build a solution** | [Claim a problem](https://github.com/sirtthe9th/problems-worth-solving/issues/new?template=2-claim.yml), then follow [CONTRIBUTING.md](CONTRIBUTING.md) |
 | **Report abuse or a scam** | See [SAFETY.md](SAFETY.md) |

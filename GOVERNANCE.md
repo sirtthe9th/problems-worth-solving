@@ -51,6 +51,27 @@ A problem is accepted when it:
 
 A declined problem always gets a one-line reason. "Not a fit for this hub" is a reason; silence isn't.
 
+## Placing a problem on the map
+
+Every accepted problem sits on the [map](map/README.md), a tree of topic areas whose top level is the
+[17 UN Sustainable Development Goals](https://sdgs.un.org/goals). The map lives in `map/topics.yml` and
+changes only through its own pull request, never as part of the pull request that adds the problem doc.
+
+1. **The submitter picks a goal** (or "Not sure") in the Problem form's Topic area question.
+2. **When the problem's pull request merges,** a bot opens **"Place problem NNNN on the map"**. It puts
+   the problem under the goal the submitter picked, or under `unsorted` for "Not sure". The pull request
+   shows the problem's summary, the goal picked, and what's already in that area.
+3. **Claude's placement review**, when it's set up, adds one advisory comment: whether the pick fits,
+   the best-fit sub-topic, up to two places worth cross-listing, and the problems it connects to. It
+   never changes the placement. When it isn't available, a note says so and the review goes ahead
+   without it.
+4. **The maintainer reviews the placement for fit.** They can move the problem to a deeper sub-topic,
+   add a new sub-topic, list it in a second place, or move it to a different goal. Nothing in `unsorted`
+   is merged. Then they merge it, and the site's map updates.
+
+A problem not on the map yet is a warning in `npm run check`, not a failure. To keep a problem off the
+map for good, set its `status` to `archived`. Topic ids are permanent: rename a label, never an id.
+
 ## Claims
 
 - A claim names the problem, the approach and the solution lead.
@@ -90,6 +111,9 @@ doxxing skips straight to a permanent ban.
 
 - Every change to `main` goes through a pull request with a maintainer's approval and a passing
   `validate` check. No force-pushes.
+- The map bot (`map-propose` workflow) runs only on pushes to `main`, so it never runs on fork code. It
+  can open pull requests but can't merge them. The optional `ANTHROPIC_API_KEY` secret is used only to
+  write Claude's advisory placement review.
 - Workflows from first-time and outside contributors need a maintainer's approval to run.
 - Secret scanning with push protection and private vulnerability reporting are on.
 

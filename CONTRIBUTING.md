@@ -17,9 +17,13 @@ Before you start, read the [Code of Conduct](CODE_OF_CONDUCT.md) and [SAFETY.md]
    and [`problems/`](problems/) in case it's already here. If it is, add what you know as a comment.
 2. **Open a [Problem issue](https://github.com/sirtthe9th/problems-worth-solving/issues/new?template=1-problem.yml)**
    and fill in the form. Required fields are marked; the rest can be "don't know".
-3. **Stay around for questions.** A maintainer may label it `needs-info` and ask for more. If there's
+3. **Pick a topic area.** The form asks which of the
+   [UN Sustainable Development Goals](https://sdgs.un.org/goals) the problem is closest to. Pick the
+   nearest one, or "Not sure". It decides where the problem first lands on the [map](map/README.md),
+   and a maintainer can move it.
+4. **Stay around for questions.** A maintainer may label it `needs-info` and ask for more. If there's
    no reply in 30 days, the issue may be closed. You can always reopen it.
-4. **When it's accepted**, a maintainer turns it into a requirements doc in `problems/` and links it
+5. **When it's accepted**, a maintainer turns it into a requirements doc in `problems/` and links it
    from the issue. You'll be credited in the doc.
 
 Short on time? Open a [Quick idea](https://github.com/sirtthe9th/problems-worth-solving/issues/new?template=3-quick-idea.yml)
@@ -36,6 +40,13 @@ in the **Ideas** category instead.
 - **Add evidence, prior art, or a requirement** by commenting on the problem's issue.
 - **Or edit the doc directly:** open the file in `problems/`, click the pencil icon, and GitHub will walk
   you through a pull request. Bump `last_reviewed` to today's date.
+
+### Suggest a better place on the map
+
+Each accepted problem gets a **"Place problem NNNN on the map"** pull request. Comment there if it
+belongs somewhere else, or under a second topic too. To propose a new sub-topic, suggest a short label
+and the goal it sits under; the maintainer adds it to `map/topics.yml` in that pull request. Sub-topics
+are the hub's own, so they can be as specific as the problems need.
 
 ## 3. Claim a problem
 

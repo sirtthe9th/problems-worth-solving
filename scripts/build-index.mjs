@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-// Validates the frontmatter of every problem doc and SOLUTION.md, then regenerates the index
-// tables in problems/README.md and solutions/README.md (between the index markers).
+// Validates the frontmatter of every problem doc and SOLUTION.md and the map in map/topics.yml,
+// then regenerates the index tables in problems/README.md and solutions/README.md and the mind
+// map in map/README.md (between the index markers).
 //
 //   node scripts/build-index.mjs           validate, then write the indexes
 //   node scripts/build-index.mjs --check   validate, and fail if an index is out of date (CI)
@@ -10,7 +11,9 @@
 import { readFileSync, writeFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { parse } from "yaml";
 import { splitFrontmatter } from "./lib/frontmatter.mjs";
+import { TOPICS_FILE, NOT_SURE, loadTopics, validateTopics, placements, formOption, mapMarkdown } from "./lib/topics.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const CHECK = process.argv.includes("--check");
@@ -23,6 +26,7 @@ const SOLUTION_TYPES = ["volunteer-program", "web-app", "mobile-app", "process",
 const SOLUTION_STATUSES = ["proposed", "building", "piloting", "live", "paused", "retired"];
 
 const errors = [];
+const warnings = [];
 const fail = (file, msg) => errors.push(`${file}: ${msg}`);
 
 function readFrontmatter(rel) {
@@ -110,6 +114,34 @@ for (const dir of readdirSync(join(ROOT, "solutions")).sort()) {
   solutions.push({ rel, fm, dir });
 }
 
+// ---------- the map ----------
+const FORM = ".github/ISSUE_TEMPLATE/1-problem.yml";
+let topics = null;
+try {
+  topics = loadTopics(ROOT).tree;
+} catch (e) {
+  fail(TOPICS_FILE, `is not valid YAML: ${e.message.split("\n")[0]}`);
+}
+if (topics) {
+  for (const e of validateTopics(topics, new Set(problems.keys()))) fail(TOPICS_FILE, e);
+  if (Array.isArray(topics.topics)) {
+    // The form's Topic area dropdown must list the top-level areas, in order, then "Not sure".
+    const want = [...topics.topics.filter((n) => n.goal).map(formOption), NOT_SURE];
+    const form = parse(readFileSync(join(ROOT, FORM), "utf8"));
+    const field = (form.body ?? []).find((f) => f.id === "topic");
+    const got = field?.attributes?.options ?? [];
+    if (!field) fail(FORM, `needs a dropdown with id "topic" listing the map's top-level areas`);
+    else if (JSON.stringify(got) !== JSON.stringify(want)) {
+      fail(FORM, `the Topic area options must match ${TOPICS_FILE} exactly, in order:\n      ${want.join("\n      ")}`);
+    }
+    // A problem that isn't on the map yet is fine for now: its map pull request comes after.
+    const placed = placements(topics);
+    for (const [id, { rel, fm }] of problems) {
+      if (fm.status !== "archived" && !placed.has(id)) warnings.push(`${rel}: not on the map yet (the bot opens a "Place problem ${id} on the map" pull request after it merges)`);
+    }
+  }
+}
+
 // ---------- build tables ----------
 function problemsTable() {
   if (problems.size === 0) return "_No problems have been accepted yet._";
@@ -152,11 +184,15 @@ function updateIndex(rel, table) {
 if (errors.length === 0) {
   updateIndex("problems/README.md", problemsTable());
   updateIndex("solutions/README.md", solutionsTable());
+  const titles = new Map([...problems].map(([id, { fm, file }]) => [id, { title: fm.title, file }]));
+  updateIndex("map/README.md", mapMarkdown(topics, titles));
 }
+
+for (const w of warnings) console.warn(`! ${w}`);
 
 if (errors.length) {
   console.error(`✗ ${errors.length} error(s) found:\n`);
   for (const e of errors) console.error(`  - ${e}`);
   process.exit(1);
 }
-console.log(`✓ ${problems.size} problem(s), ${solutions.length} solution(s)${CHECK ? ", indexes up to date" : ", indexes written"}`);
+console.log(`✓ ${problems.size} problem(s), ${solutions.length} solution(s), map valid${CHECK ? ", indexes up to date" : ", indexes written"}`);

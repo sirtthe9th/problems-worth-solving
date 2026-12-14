@@ -104,3 +104,27 @@ p { margin: 0 0 16px; max-width: 68ch; }
   .steps::before { left: 13px; right: auto; top: 14px; bottom: 14px; width: 10px; height: auto; }
   .steps li { padding: 4px 0 0 56px; }
 }
+
+/* browse by area: the map of problems */
+.mindmap { border: 2px solid var(--rule); border-radius: 14px; background: var(--bg); padding: 8px; }
+.mindmap svg { display: block; border: 0; border-radius: 0; width: 100%; height: clamp(300px, 45vw, 520px); --markmap-text-color: var(--ink); --markmap-a-color: var(--ink); --markmap-a-hover-color: var(--blue); --markmap-circle-open-bg: var(--bg); --markmap-font: 400 15px/20px Figtree, system-ui, sans-serif; }
+.mindmap .mm-n { display: inline-block; min-width: 1.6em; padding: 0 6px; border-radius: 999px; background: var(--alt); color: var(--soft); font-size: 12px; font-weight: 600; text-align: center; }
+.mindmap .small { margin: 8px 8px 0; }
+.maplist { margin-top: 16px; }
+.maplist summary { cursor: pointer; font-weight: 600; color: var(--soft); min-height: 44px; display: flex; align-items: center; }
+.tree, .tree ul { list-style: none; padding-left: 20px; margin: 6px 0; border-left: 4px solid var(--rule); }
+.tree { padding-left: 16px; }
+.tree li { margin: 6px 0; }
+.tree .count, .tree .about, .tree .also { color: var(--soft); font-size: 15px; }
+.tree .about { display: block; }
+.tree .also { display: block; font-style: italic; }
+.credit { margin-top: 16px; }
+
+/* topic chips and area filters on the cards */
+.chips { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0; }
+.chips li { font-size: 13px; font-weight: 600; padding: 2px 10px; border-radius: 999px; background: var(--alt); color: var(--soft); }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.filters button { font: 600 15px Figtree, system-ui, sans-serif; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 2px solid var(--rule); background: var(--bg); color: var(--ink); cursor: pointer; }
+.filters button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.filters button:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.card[hidden] { display: none; }

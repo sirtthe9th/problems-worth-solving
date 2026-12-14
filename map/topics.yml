@@ -1,0 +1,96 @@
+# The map of problems: a tree of topic areas, and which problems sit under each one.
+#
+# - The top level is fixed: the 17 UN Sustainable Development Goals (https://sdgs.un.org/goals),
+#   in order, plus "unsorted" for problems whose submitter picked "Not sure". npm run check fails
+#   if the top level changes.
+# - Everything under a goal is this hub's own, and grows through map pull requests.
+# - Each node: id (a lowercase slug, unique in the whole file, never renamed once used), label,
+#   optional about (one line), optional children, optional problems (a list of problem ids).
+# - A problem can sit under more than one topic. That is how areas connect.
+# - Placements land through a separate "Place problem NNNN on the map" pull request, never as
+#   part of the pull request that adds the problem doc.
+# - map/README.md is generated from this file by npm run index.
+
+topics:
+  - id: sdg-01-no-poverty
+    goal: 1
+    label: "No Poverty"
+    about: "End poverty in all its forms everywhere."
+    problems: ["0001"]
+  - id: sdg-02-zero-hunger
+    goal: 2
+    label: "Zero Hunger"
+    about: "End hunger, achieve food security and improved nutrition and promote sustainable agriculture."
+  - id: sdg-03-good-health-and-well-being
+    goal: 3
+    label: "Good Health and Well-being"
+    about: "Ensure healthy lives and promote well-being for all at all ages."
+    children:
+      - id: healthcare-costs
+        label: Healthcare costs
+        about: What care costs people, and whether they can know it in advance.
+        problems: ["0001"]
+  - id: sdg-04-quality-education
+    goal: 4
+    label: "Quality Education"
+    about: "Ensure inclusive and equitable quality education and promote lifelong learning opportunities for all."
+  - id: sdg-05-gender-equality
+    goal: 5
+    label: "Gender Equality"
+    about: "Achieve gender equality and empower all women and girls."
+  - id: sdg-06-clean-water-and-sanitation
+    goal: 6
+    label: "Clean Water and Sanitation"
+    about: "Ensure availability and sustainable management of water and sanitation for all."
+  - id: sdg-07-affordable-and-clean-energy
+    goal: 7
+    label: "Affordable and Clean Energy"
+    about: "Ensure access to affordable, reliable, sustainable and modern energy for all."
+  - id: sdg-08-decent-work-and-economic-growth
+    goal: 8
+    label: "Decent Work and Economic Growth"
+    about: "Promote sustained, inclusive and sustainable economic growth, full and productive employment and decent work for all."
+  - id: sdg-09-industry-innovation-and-infrastructure
+    goal: 9
+    label: "Industry, Innovation and Infrastructure"
+    about: "Build resilient infrastructure, promote inclusive and sustainable industrialization and foster innovation."
+  - id: sdg-10-reduced-inequalities
+    goal: 10
+    label: "Reduced Inequalities"
+    about: "Reduce inequality within and among countries."
+  - id: sdg-11-sustainable-cities-and-communities
+    goal: 11
+    label: "Sustainable Cities and Communities"
+    about: "Make cities and human settlements inclusive, safe, resilient and sustainable."
+  - id: sdg-12-responsible-consumption-and-production
+    goal: 12
+    label: "Responsible Consumption and Production"
+    about: "Ensure sustainable consumption and production patterns."
+  - id: sdg-13-climate-action
+    goal: 13
+    label: "Climate Action"
+    about: "Take urgent action to combat climate change and its impacts."
+  - id: sdg-14-life-below-water
+    goal: 14
+    label: "Life Below Water"
+    about: "Conserve and sustainably use the oceans, seas and marine resources for sustainable development."
+  - id: sdg-15-life-on-land
+    goal: 15
+    label: "Life on Land"
+    about: "Protect, restore and promote sustainable use of terrestrial ecosystems, sustainably manage forests, combat desertification, and halt and reverse land degradation and halt biodiversity loss."
+  - id: sdg-16-peace-justice-and-strong-institutions
+    goal: 16
+    label: "Peace, Justice and Strong Institutions"
+    about: "Promote peaceful and inclusive societies for sustainable development, provide access to justice for all and build effective, accountable and inclusive institutions at all levels."
+    children:
+      - id: taking-part-in-decisions
+        label: Taking part in decisions
+        about: How residents shape the laws, budgets and decisions that affect them.
+        problems: ["0002"]
+  - id: sdg-17-partnerships-for-the-goals
+    goal: 17
+    label: "Partnerships for the Goals"
+    about: "Strengthen the means of implementation and revitalize the Global Partnership for Sustainable Development."
+  - id: unsorted
+    label: Not sorted yet
+    about: Problems whose submitter wasn't sure of the area. The maintainer moves them in the map pull request.
