@@ -17,6 +17,7 @@
 <header class="band top">
   <a class="mark" href="#">Problems Worth Solving</a>
   <nav class="scroll">
+    <a href="#map">Map</a>
     <a href="#problems">Problems</a>
     <a href="#how">How it works</a>
     <a href="#help">Get involved</a>
@@ -62,6 +63,14 @@
   </figure>
 </section>
 
+<section class="band alt" id="map">
+  <h2>Browse by area</h2>
+  <p class="lede">Every problem sits on a map of topic areas, so you can start from one you care about and see how problems connect. The top level is the <a href="https://sdgs.un.org/goals">UN Sustainable Development Goals</a>; the topics under each goal are this hub's own. Only areas with a problem in them are shown.</p>
+  <!-- map:start -->
+  <!-- map:end -->
+  <p class="small credit">The goal names and numbers are the United Nations'. This hub isn't affiliated with or endorsed by the United Nations.</p>
+</section>
+
 <section class="band" id="problems">
   <h2>The problems</h2>
   <p class="lede">Each one is a requirements doc: what goes wrong, for whom, and what a solution must, should and could do. None of them prescribes a fix, so different approaches can compete.</p>
@@ -104,5 +113,8 @@
   <p>Written content is <a href="https://github.com/sirtthe9th/problems-worth-solving/blob/main/LICENSE-docs">CC BY 4.0</a>; code is <a href="https://github.com/sirtthe9th/problems-worth-solving/blob/main/LICENSE">MIT</a>. <a href="https://github.com/sirtthe9th/problems-worth-solving/blob/main/SAFETY.md">Report abuse or a scam</a> · <a href="https://github.com/sirtthe9th/problems-worth-solving/blob/main/CODE_OF_CONDUCT.md">Code of conduct</a> · <a href="https://github.com/sirtthe9th/problems-worth-solving">Source on GitHub</a></p>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/markmap-view@0.18.13/dist/browser/index.js" integrity="sha384-Q/2tZwevUze9XwrrDHllMasqmUjcfgDdcfZjt49+16fHY5TOHnFgUajUJ6klTKml" crossorigin="anonymous"></script>
+<script src="map.js"></script>
 </body>
 </html>

@@ -1,0 +1,56 @@
+# Opens a "Place problem NNNN on the map" pull request for every accepted problem that isn't on
+# the map yet, then asks Claude for an advisory placement review if an ANTHROPIC_API_KEY secret
+# exists. Without the secret, or if the review fails, the pull request still opens with a note.
+#
+# Runs only on pushes to main (never on fork code), and by hand from the Actions tab. To re-run
+# Claude's review on one map pull request, run it by hand with the pull request number and the
+# problem id.
+name: map-propose
+
+on:
+  push:
+    branches: [main]
+    paths: ["problems/**"]
+  workflow_dispatch:
+    inputs:
+      review_pr:
+        description: "Only re-run Claude's review: the map pull request number"
+        required: false
+      review_problem:
+        description: "…and the problem id it places, like 0003"
+        required: false
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: read
+  actions: write # to start the validate workflow on the new branch
+
+concurrency:
+  group: map-propose
+  cancel-in-progress: false
+
+jobs:
+  propose:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Open map pull requests
+        if: ${{ !inputs.review_pr }}
+        run: node scripts/propose-placement.mjs
+      - name: Re-run Claude's review on one pull request
+        if: ${{ inputs.review_pr }}
+        env:
+          REVIEW_PR: ${{ inputs.review_pr }}
+          REVIEW_PROBLEM: ${{ inputs.review_problem }}
+        run: node scripts/review-placement.mjs "$REVIEW_PR" "$REVIEW_PROBLEM"
